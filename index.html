@@ -292,6 +292,15 @@ html{scrollbar-gutter:auto}
 #antelacion .filtros{margin-block:16px}
 #antelacion .chart{height:clamp(195px,29vh,235px)}
 }
+#semana{max-width:870px;margin:20px 0 16px;table-layout:auto}
+#semana th,#semana td{padding:10px 6px;font-size:clamp(.86rem,1.35vw,1.2rem);line-height:1.32}
+#semana tbody th{font-weight:500;white-space:nowrap}
+#semana thead{color:#c3d9fa}
+#semana td:last-child{font-weight:700;color:#addaff}
+#semana tbody tr:last-child{background:#1b385f}
+#decision .clave{margin-bottom:18px}
+#decision .base{max-width:90ch;margin:0 0 24px}
+@media(max-width:480px){#semana th,#semana td{padding:10px 3px}#semana thead th{font-size:.8rem}}
 </style>
 </head>
 <body>
@@ -409,10 +418,19 @@ html{scrollbar-gutter:auto}
 </div></section>
 <section id="decision" class="banda"><div class="wrap">
 <p class="paso">06 <span>La decisión</span></p>
-<h2>¿Puede la antelación mejorar las <em>previsiones de ocupación</em>?</h2>
-<p class="clave">El hotel conoce la antelación desde el momento de la reserva. Los resultados justifican comprobar si incorporar ese dato mejora sus previsiones en cada establecimiento.</p>
+<h2>A una semana de la llegada, <em>el patrón se invierte</em></h2>
+<p class="clave">Al reunir los dos hoteles, la tasa de cancelación aumenta con la antelación en estos cuatro tramos. Entre las reservas que siguen activas siete días antes de la llegada, la tasa disminuye.</p>
+<table aria-label="Cancelaciones e incomparecencias por antelación original, con todas las categorías de depósito" id="semana">
+<thead><tr><th scope="col">Antelación original</th><th scope="col">Desde la reserva</th><th scope="col">Entre las activas a 7 días</th></tr></thead>
+<tbody>
+<tr><th scope="row">8–30 días</th><td>27,9 %</td><td>11,3 %</td></tr>
+<tr><th scope="row">31–90 días</th><td>37,7 %</td><td>6,8 %</td></tr>
+<tr><th scope="row">91–180 días</th><td>44,7 %</td><td>5,8 %</td></tr>
+<tr><th scope="row">181–365 días</th><td>55,5 %</td><td>4,1 %</td></tr>
+</tbody></table>
+<p class="nota base">Con todos los tipos de depósito, 11.947 de las 21.544 reservas a 181–365 días acabaron en cancelación o incomparecencia. Al inicio del séptimo día quedaban 10.004 activas y 407 de ellas tuvieron ese desenlace. Excluimos el tramo de 0–7 días porque muchas reservas aún no existían. El de más de un año queda fuera del periodo analizado aquí.</p>
 <ul class="acciones">
-    <li><strong>Comparar previsiones.</strong> Medir el error de la previsión actual y el de otra que incorpore la antelación.</li>
+    <li><strong>Comparar previsiones.</strong> Medir en cada hotel si baja el error al actualizar la previsión con la antelación original de las reservas que siguen activas.</li>
     <li><strong>Probar recordatorios.</strong> Comprobar si los clientes avisan antes cuando reciben un recordatorio.</li>
     <li><strong>Auditar las «no reembolsables».</strong> Antes de usar ese campo en cualquier previsión hay que entender cómo se registra.</li>
   </ul>
@@ -426,7 +444,7 @@ html{scrollbar-gutter:auto}
     <li><strong>Estabilidad en el tiempo.</strong> La subida tramo a tramo varía. Sin «Non Refund», solo 8 de los 26 meses muestran una subida en los cinco tramos hasta los 365 días, y en 2016 la tasa baja del 34,1 % al 30,2 % al pasar de 91–180 a 181–365 días. Con todas las reservas de 2016, en esos mismos tramos sube del 43,4 % al 50,8 %. La comparación entre extremos sí se mantiene, aunque algunos meses tienen pocas reservas lejanas.</li>
     <li><strong>Reservas del mismo día.</strong> Al excluir la categoría «Non Refund», se canceló el 6,5 % de las reservas hechas el día de llegada. Si también se retiran las de ese día, la razón entre tasas pasa de 4,3 a 3,8 veces.</li>
     <li><strong>Filas repetidas.</strong> El fichero contiene 31.994 filas repetidas (119.390 filas para 87.396 combinaciones únicas; 13.549 dentro del propio bloque no reembolsable) y carece de identificador de reserva. Al eliminar a la vez las filas repetidas y la categoría «Non Refund», la diferencia se mantiene: del 8,3 % en la última semana al 37,5 % entre seis meses y un año, 4,5 veces.</li>
-    <li><strong>Riesgo restante.</strong> El 55,5 % se calcula sobre las 21.544 reservas hechas con 181–365 días de antelación. De las 10.004 que seguían vigentes al inicio del séptimo día antes de la llegada, 407 acabaron en cancelación o incomparecencia (4,1 %). Sin «Non Refund», la tasa restante fue del 3,8 %. Las previsiones deberían actualizarse según el tiempo que lleva activa cada reserva.</li>
+    <li><strong>Riesgo restante.</strong> Las reservas que siguen activas ya han pasado parte del tiempo en que podían cancelarse. Su composición cambia, así que reservar antes no garantiza un riesgo menor. La tasa restante desciende en los cuatro tramos en cada hotel y también al excluir «Non Refund». Contamos las cancelaciones registradas el séptimo día y después, además de las incomparecencias.</li>
   </ul>
   </details>
   <p class="nota"><strong>Fuente.</strong> Antonio, N., de Almeida, A. y Nunes, L. (2019) <a href="https://doi.org/10.1016/j.dib.2018.11.126">«Hotel booking demand datasets»</a>, <em>Data in Brief</em>, 22, pp. 41–49.</p>
