@@ -331,6 +331,12 @@ html{scrollbar-gutter:auto}
  #antelacion .detalle{margin-block:3px 21px}
  #antelacion .ejex{margin-block:8px}
 }
+.panel caption{text-align:left;font-size:.92rem;color:var(--muted);padding:10px 0}
+#panel-dep .detalle{min-height:3.1em}
+@media(max-width:1050px){#antelacion .detalle{min-height:3.1em}}
+@media(max-width:740px){#antelacion .detalle,#panel-dep .detalle{min-height:4.65em;line-height:1.45}}
+@media(max-width:740px){.tipo-plazo{display:none}}
+@media(min-width:390px) and (max-width:740px){#antelacion .detalle{min-height:3.1em}}
 </style>
 </head>
 <body>
@@ -381,9 +387,9 @@ html{scrollbar-gutter:auto}
   
 <div class="lectura"><p id="p-lead"></p><p class="nota" id="n-lead"></p></div>
 <div class="panel">
-<div class="label">Cancelaciones por días de antelación</div>
+<div class="label">Cancelaciones e incomparecencias<span class="tipo-plazo"> por antelación</span></div>
 <div class="detalle" aria-hidden="true"></div>
-  <div class="chart" id="c-lead" role="group" aria-label="Gráfico: porcentaje de reservas canceladas según los días de antelación"></div>
+  <div class="chart" id="c-lead" role="group" aria-label="Gráfico: porcentaje de cancelaciones e incomparecencias según los días de antelación"></div>
   <div class="ejex" id="x-lead"></div>
   
 <details><summary>Ver los datos en tabla</summary><table id="tb-lead"></table><p class="nota" id="extra-lead"></p></details></div>
@@ -406,9 +412,9 @@ html{scrollbar-gutter:auto}
 <h2>¿Por qué figura como cancelado el <em>99,4 %</em> de las reservas clasificadas como no reembolsables?</h2>
 <p id="alcance-dep">Este gráfico reúne las 119.390 reservas de ambos hoteles, con independencia de los filtros anteriores.</p>
 <div class="dep-layout"><div id="panel-dep" class="panel">
-<div class="label">Cancelaciones por tipo de depósito</div>
+<div class="label">Cancelaciones e incomparecencias por depósito</div>
 <div class="detalle" aria-hidden="true"></div>
-<div class="chart" id="c-dep" role="group" aria-describedby="alcance-dep" aria-label="Gráfico: porcentaje de reservas canceladas según el tipo de depósito"></div>
+<div class="chart" id="c-dep" role="group" aria-describedby="alcance-dep" aria-label="Gráfico: porcentaje de cancelaciones e incomparecencias según el tipo de depósito"></div>
   <div class="ejex" id="x-dep"></div>
   
 <details><summary>Ver los datos en tabla</summary><table id="tb-dep"></table></details></div>
@@ -490,6 +496,7 @@ html{scrollbar-gutter:auto}
 // Agregados generados por analisis.py (no se cargan microdatos en la página).
 const D={"tramos":["0–7","8–30","31–90","91–180","181–365","> 365"],"lead":{"Todos|todo":[{"n":19746,"c":1902,"pct":9.6},{"n":18960,"c":5283,"pct":27.9},{"n":29553,"c":11141,"pct":37.7},{"n":26439,"c":11821,"pct":44.7},{"n":21544,"c":11947,"pct":55.5},{"n":3148,"c":2130,"pct":67.7}],"Todos|sinNR":[{"n":19625,"c":1799,"pct":9.2},{"n":18466,"c":4806,"pct":26.0},{"n":27147,"c":8740,"pct":32.2},{"n":22352,"c":7779,"pct":34.8},{"n":15930,"c":6341,"pct":39.8},{"n":1283,"c":265,"pct":20.7}],"City Hotel|todo":[{"n":10808,"c":1319,"pct":12.2},{"n":12554,"c":3880,"pct":30.9},{"n":20797,"c":8300,"pct":39.9},{"n":18223,"c":8746,"pct":48.0},{"n":14244,"c":8934,"pct":62.7},{"n":2704,"c":1923,"pct":71.1}],"City Hotel|sinNR":[{"n":10728,"c":1246,"pct":11.6},{"n":12094,"c":3422,"pct":28.3},{"n":18600,"c":6108,"pct":32.8},{"n":14774,"c":5303,"pct":35.9},{"n":9310,"c":4004,"pct":43.0},{"n":956,"c":175,"pct":18.3}],"Resort Hotel|todo":[{"n":8938,"c":583,"pct":6.5},{"n":6406,"c":1403,"pct":21.9},{"n":8756,"c":2841,"pct":32.4},{"n":8216,"c":3075,"pct":37.4},{"n":7300,"c":3013,"pct":41.3},{"n":444,"c":207,"pct":46.6}],"Resort Hotel|sinNR":[{"n":8897,"c":553,"pct":6.2},{"n":6372,"c":1384,"pct":21.7},{"n":8547,"c":2632,"pct":30.8},{"n":7578,"c":2476,"pct":32.7},{"n":6620,"c":2337,"pct":35.3},{"n":327,"c":90,"pct":27.5}]},"deposito":{"No Deposit":{"n":104641,"c":29694,"pct":28.4},"Non Refund":{"n":14587,"c":14494,"pct":99.4},"Refundable":{"n":162,"c":36,"pct":22.2}}};
 
+const AUSENCIAS={"lead":{"Todos|todo":[347,265,265,252,77,1],"Todos|sinNR":[329,265,265,237,76,1],"City Hotel|todo":[245,196,210,219,46,0],"City Hotel|sinNR":[244,196,210,204,46,0],"Resort Hotel|todo":[102,69,55,33,31,1],"Resort Hotel|sinNR":[85,69,55,33,30,1]},"deposito":{"No Deposit":1172,"Refundable":1,"Non Refund":34}};
 const MAX = 100, POCA = 500;
 const fmt = n => String(Math.trunc(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const pc = p => p.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %';
@@ -573,7 +580,7 @@ function montar(chart, ejex, etiquetas) {
   });
 }
 
-function pintar(chart, tabla, etiquetas, filas, cabecera, gris = []) {
+function pintar(chart, tabla, etiquetas, filas, cabecera, ausencias, gris = []) {
   chart.querySelectorAll('.col').forEach((c, i) => {
     const f = filas[i], b = c.querySelector('.barra'), poca = f.n < POCA;
     const etiqueta = c.querySelector('.val');
@@ -594,11 +601,12 @@ function pintar(chart, tabla, etiquetas, filas, cabecera, gris = []) {
     }
     b.classList.toggle('poca', poca);
     b.classList.toggle('gris', gris.includes(i));
-    b.dataset.detalle = `${etiquetas[i]}: ${fmt(f.c)} canceladas de ${fmt(f.n)} reservas (${pc(f.pct)})`;
+    const n = ausencias[i];
+    b.dataset.detalle = `${etiquetas[i]} · ${fmt(f.c - n)} cancelaciones y ${fmt(n)} ${n === 1 ? 'incomparecencia' : 'incomparecencias'} de ${fmt(f.n)} reservas (${pc(f.pct)})`;
     b.setAttribute('aria-label', b.dataset.detalle + (poca ? ' (muestra pequeña, menos de 500 reservas)' : ''));
   });
   if (colActiva && chart.contains(colActiva)) mostrarDetalle(colActiva);
-  tabla.innerHTML = `<thead><tr><th scope="col">${cabecera}</th><th scope="col">Reservas</th><th scope="col">Canceladas</th><th scope="col">Tasa</th></tr></thead><tbody>`
+  tabla.innerHTML = `<caption>Los casos suman cancelaciones e incomparecencias. La tasa se calcula sobre las reservas de cada fila.</caption><thead><tr><th scope="col">${cabecera}</th><th scope="col">Reservas</th><th scope="col">Casos</th><th scope="col">Tasa</th></tr></thead><tbody>`
     + filas.map((f, i) => `<tr><td>${etiquetas[i]}</td><td>${fmt(f.n)}</td><td>${fmt(f.c)}</td><td>${pc(f.pct)}</td></tr>`).join('')
     + '</tbody>';
 }
@@ -638,7 +646,7 @@ for (const [clave, filas] of Object.entries(D.lead)) {
 
 function lead() {
   const f = D.lead[est.hotel + '|' + est.nr], sin = est.nr === 'sinNR';
-  pintar($('c-lead'), $('tb-lead'), D.tramos.map(t => t + ' días'), f, 'Antelación');
+  pintar($('c-lead'), $('tb-lead'), D.tramos.map(t => t + ' días'), f, 'Antelación', AUSENCIAS.lead[est.hotel + '|' + est.nr]);
   // Con recuentos: dividir tasas ya redondeadas daba 6,4 en vez de 6,3 en el resort.
   const razon = ((f[4].c / f[4].n) / (f[0].c / f[0].n)).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   $('razon-lead').textContent = razon;
@@ -665,9 +673,24 @@ if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => { moverPastilla($('f-hotel')); moverPastilla($('f-nr')); });
 }
 for (const table of document.querySelectorAll('.panel details')) {
+  const summary = table.querySelector('summary');
+  let origen = null;
+  summary.addEventListener('click', () => {
+    if (!table.open) origen = summary.getBoundingClientRect().top;
+  });
   table.addEventListener('toggle', () => {
-    if (!table.open || table.getBoundingClientRect().bottom <= innerHeight) return;
-    table.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    if (!table.open) {
+      // Recuperar el encuadre del gráfico solo si la tabla desplazó la vista.
+      if (origen !== null) scrollBy({top:summary.getBoundingClientRect().top - origen, behavior});
+      origen = null;
+      return;
+    }
+    if (table.getBoundingClientRect().bottom <= innerHeight) {
+      origen = null;
+      return;
+    }
+    table.scrollIntoView({block:'center',behavior});
   });
 }
 lead();
@@ -700,7 +723,7 @@ addEventListener('pointermove',e=>{
 // Gráfico de depósito (escena 4: gris de partida, color solo en la barra de la que habla el texto)
 const DEP = [['No Deposit', 'Sin depósito'], ['Refundable', 'Reembolsable'], ['Non Refund', 'No reembolsable']];
 montar($('c-dep'), $('x-dep'), DEP.map(d => d[1]));
-pintar($('c-dep'), $('tb-dep'), DEP.map(d => d[1]), DEP.map(d => D.deposito[d[0]]), 'Depósito', [0, 1]);
+pintar($('c-dep'), $('tb-dep'), DEP.map(d => d[1]), DEP.map(d => D.deposito[d[0]]), 'Depósito', DEP.map(d => AUSENCIAS.deposito[d[0]]), [0, 1]);
 // Señalar en el índice el capítulo que cruza el centro de la ventana.
 const indice = new IntersectionObserver(entries=>{
   for (const e of entries) if(e.isIntersecting) {
