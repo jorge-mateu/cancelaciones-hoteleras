@@ -337,6 +337,17 @@ html{scrollbar-gutter:auto}
 @media(max-width:740px){#antelacion .detalle,#panel-dep .detalle{min-height:4.65em;line-height:1.45}}
 @media(max-width:740px){.tipo-plazo{display:none}}
 @media(min-width:390px) and (max-width:740px){#antelacion .detalle{min-height:3.1em}}
+/* Pantallas bajas de escritorio: el gráfico de depósitos cabe entero con su eje, como el de antelación. */
+@media(min-width:1100px) and (max-height:850px){
+ #depositos{padding-top:calc(var(--head) + 16px)}
+ #depositos .paso{margin-bottom:8px}
+ #depositos h2{font-size:clamp(2rem,4.9vh,2.65rem)}
+ #depositos .dep-layout{margin-top:18px}
+ #panel-dep{padding-block:12px 4px}
+ #panel-dep .detalle{margin-bottom:22px}
+ #panel-dep .chart{height:clamp(170px,26vh,245px)}
+}
+.panel{scroll-margin-top:calc(var(--head) + 14px)}
 </style>
 </head>
 <body>
@@ -681,8 +692,10 @@ for (const table of document.querySelectorAll('.panel details')) {
   table.addEventListener('toggle', () => {
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
     if (!table.open) {
-      // Recuperar el encuadre del gráfico solo si la tabla desplazó la vista.
-      if (origen !== null) scrollBy({top:summary.getBoundingClientRect().top - origen, behavior});
+      // En móvil se vuelve al inicio del gráfico, con su titular y sus filtros cuando los tiene.
+      if (matchMedia('(max-width:740px)').matches) (table.closest('.hallazgo') || table.closest('.panel')).scrollIntoView({block:'start',behavior});
+      // En escritorio se recupera el encuadre solo si la tabla desplazó la vista.
+      else if (origen !== null) scrollBy({top:summary.getBoundingClientRect().top - origen, behavior});
       origen = null;
       return;
     }
